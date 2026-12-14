@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch caelestia-shell for updates (voice typing port)
+
+[Path]
+PathChanged=/etc/xdg/quickshell/caelestia
+PathChanged=/etc/xdg/quickshell/caelestia/shell.qml
+Unit=caelestia-voice-typing.service
+
+[Install]
+WantedBy=default.target

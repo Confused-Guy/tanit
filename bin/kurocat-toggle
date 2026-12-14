@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Toggle KuroCat and park it in the bottom-right corner, slightly past the screen edge
+# (its window has transparent padding). Window rules can't place windows off-screen,
+# so this nudges it into place after it opens.  --start: only start, never close.
+RIGHT=24     # px the window overhangs the right edge
+BOTTOM=14    # px gap above the bottom edge
+
+if pgrep -x kurocat >/dev/null; then
+    [[ ${1:-} == --start ]] || pkill -x kurocat
+    exit 0
+fi
+setsid -f kurocat >/dev/null 2>&1
+
+for _ in $(seq 1 40); do      # wait up to 4 s for the window
+    pos=$(hyprctl -j clients 2>/dev/null | python3 -c '
+import json, sys
+c = [c for c in json.load(sys.stdin) if c["class"].lower() == "kurocat"]
+if c: print(c[0]["monitor"], *c[0]["size"])' 2>/dev/null) && [[ -n $pos ]] && break
+    sleep 0.1
+done
+[[ -n ${pos:-} ]] || exit 0
+read -r mon w h <<<"$pos"
+
+read -r x y <<<"$(hyprctl -j monitors | python3 -c '
+import json, sys
+mon, w, h, r, b = (int(a) for a in sys.argv[1:])
+m = next(m for m in json.load(sys.stdin) if m["id"] == mon)
+sw, sh = m["width"] / m["scale"], m["height"] / m["scale"]
+if m["transform"] % 2: sw, sh = sh, sw
+print(round(m["x"] + sw - w + r), round(m["y"] + sh - h - b))' "$mon" "$w" "$h" "$RIGHT" "$BOTTOM")"
+sleep 0.2   # let the initial placement settle first
+hyprctl dispatch "hl.dsp.window.move({ x = $x, y = $y, window = \"class:kurocat\" })" >/dev/null

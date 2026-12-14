@@ -1,0 +1,9 @@
+[Unit]
+Description=Re-apply Caelestia voice typing port after an update
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/dots/voice-typing/auto-apply.sh
+
+[Install]
+WantedBy=default.target

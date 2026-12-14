@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=KuroCat
+Exec=sh -c "$HOME/.local/bin/kurocat-toggle --start"
+X-GNOME-Autostart-enabled=true

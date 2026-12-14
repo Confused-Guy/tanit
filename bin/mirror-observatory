@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Toggle the Mirror Observatory panel: opens it if closed, closes it if open.
+if qs -c mirror-observatory list 2>/dev/null | grep -q 'Instance'; then
+    exec qs -c mirror-observatory kill
+fi
+exec qs -c mirror-observatory -d
