@@ -57,6 +57,14 @@ if [[ ! -f $SHELL_SRC/shell.qml || ! -f $CONF/hypr/hyprland.lua ]]; then
     say "Running caelestia install (Caelestia's own installer)"
     caelestia install
 fi
+# Don't trust the installer to provide the shell: some caelestia-cli builds skip it
+# (e.g. "Manual shell marker present - skipping pkgit"). tanit needs the AUR package,
+# which installs to /etc/xdg/quickshell/caelestia.
+if [[ ! -f $SHELL_SRC/shell.qml ]]; then
+    say "Caelestia shell missing after caelestia install, installing caelestia-shell"
+    aur caelestia-shell
+fi
+[[ -f $SHELL_SRC/shell.qml ]] || die "Caelestia shell still not found at $SHELL_SRC. Run: $AUR -S caelestia-shell, then re-run ./install.sh"
 ver=$(pacman -Q caelestia-shell 2>/dev/null | awk '{print $2}' | cut -d- -f1)
 [[ $ver == "$TESTED_SHELL" ]] || warn "caelestia-shell $ver is untested (tested: $TESTED_SHELL). Voice typing patches may not apply."
 
