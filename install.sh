@@ -159,7 +159,7 @@ if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     say "Reloading Hyprland and restarting the shell"
     hyprctl reload >/dev/null || true
     qs kill -c caelestia >/dev/null 2>&1 || true
-    sleep 1; hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))' >/dev/null
+    sleep 1; hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd("caelestia shell start -d"))' >/dev/null
     hyprctl eval "hl.dispatch(hl.dsp.exec_cmd(\"$HOME/.local/bin/kurocat-toggle --start\"))" >/dev/null || true
 else
     say "Not inside Hyprland: log into Hyprland to see everything."

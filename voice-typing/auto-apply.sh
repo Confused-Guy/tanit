@@ -37,7 +37,7 @@ for d in $(ls -t "$RUN/hypr" 2>/dev/null); do
     [[ -S $RUN/hypr/$d/.socket.sock ]] && { sig=$d; break; }
 done
 running=0
-pgrep -u "$UID" -f '^qs -c caelestia' >/dev/null && running=1
+pgrep -u "$UID" -f '^(/usr/bin/)?qs -c caelestia' >/dev/null && running=1
 (( running )) && qs kill -c caelestia >/dev/null 2>&1
 
 if "$HERE/apply.sh"; then
@@ -51,6 +51,6 @@ fi
 
 if (( running )) && [[ -n $sig ]]; then
     HYPRLAND_INSTANCE_SIGNATURE=$sig XDG_RUNTIME_DIR=$RUN \
-        hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))' >/dev/null
+        hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd("caelestia shell start -d"))' >/dev/null
 fi
 flush
